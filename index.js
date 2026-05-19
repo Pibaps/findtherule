@@ -3,6 +3,11 @@ const path = require('path');
 const app = express();
 
 app.use(express.json());
+
+app.use('/script.js', (req, res) => {
+  res.status(404).send('Not found');
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // CORS — à adapter quand tu as un domaine custom
