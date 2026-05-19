@@ -1,0 +1,182 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Palette — muted, slightly brutalist */
+  --bg-safe:    #0b0f14;
+  --bg-danger:  #1a0a0a;
+  --accent:     #e4e0d6;
+  --accent-dim: #6e6b63;
+  --red:        #c0392b;
+  --green:      #27ae60;
+  --card-bg:    rgba(255, 255, 255, 0.03);
+  --card-border:rgba(255, 255, 255, 0.06);
+  --font-mono:  'Space Mono', monospace;
+  --font-serif: 'Instrument Serif', serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-safe);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  transition: background 1.4s ease;
+}
+
+body.danger {
+  background: var(--bg-danger);
+}
+
+/* ============================================
+   GRAIN OVERLAY
+   ============================================ */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px;
+}
+
+/* ============================================
+   CANVAS (particles)
+   ============================================ */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem;
+}
+
+/* ============================================
+   CARD
+   ============================================ */
+.card {
+  width: min(460px, 100%);
+  padding: 3rem 2.5rem 2rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 2px;
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+/* ============================================
+   EYE ICON
+   ============================================ */
+.header-icon {
+  margin-bottom: 1.8rem;
+}
+
+.eye {
+  width: 52px;
+  height: 28px;
+  margin: 0 auto;
+  border: 2px solid var(--accent-dim);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.6s;
+}
+
+body.danger .eye {
+  border-color: var(--red);
+}
+
+.iris {
+  width: 12px;
+  height: 12px;
+  background: var(--accent-dim);
+  border-radius: 50%;
+  transition: background 0.6s, transform 0.6s;
+}
+
+body.danger .iris {
+  background: var(--red);
+  transform: scale(1.5);
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2.2rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+}
+
+/* ============================================
+   INPUT
+   ============================================ */
+.input-wrap {
+  position: relative;
+  margin-bottom: 1.8rem;
+}
+
+#user-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  padding: 0.6rem 0;
+  letter-spacing: 0.04em;
+  caret-color: var(--accent-dim);
+  text-align: center;
+}
+
+#user-input::placeholder {
+  color: var(--accent-dim);
+  opacity: 0.5;
+}
+
+.input-line {
+  height: 1px;
+  background: var(--accent-dim);
+  transition: background 0.6s;
+}
+
+body.danger .input-line {
+  background: var(--red);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 500px) {
+  .card {
+    padding: 2rem 1.4rem 1.8rem;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+}

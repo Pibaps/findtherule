@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find The Rule</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Grain overlay -->
+  <div class="grain"></div>
+
+  <!-- Canvas de particules -->
+  <canvas id="bg-canvas"></canvas>
+
+  <main>
+    <div class="card">
+      <div class="header-icon" aria-hidden="true">
+        <div class="eye">
+          <div class="iris"></div>
+        </div>
+      </div>
+
+      <h1>Find the rule</h1>
+
+      <div class="input-wrap">
+        <input
+          type="text"
+          id="user-input"
+          placeholder="Type something…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div class="input-line"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
